@@ -16,6 +16,9 @@
       entries = [];
     }
 
+    entries = entries.filter((entry) => !(String(entry.name || '').trim().toLowerCase() === 'adit' && entry.attendance === 'Tidak hadir'));
+    localStorage.setItem(storageKey, JSON.stringify(entries));
+
     if (!entries.length) {
       list.innerHTML = '<p class="wishes__empty">Jadilah yang pertama mengirimkan doa untuk kami.</p>';
       return;
